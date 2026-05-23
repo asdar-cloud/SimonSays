@@ -1,0 +1,176 @@
+body {
+  margin: 0;
+  padding: 0;
+  /* Глубокий футуристичный градиент в сине-фиолетовых тонах */
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+  background-attachment: fixed;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Панель управления */
+#game-panel {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 40px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 15px 35px;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.score-box {
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+}
+
+.score-box span {
+  color: #38bdf8; /* Подсветка цифр счета синим неоном */
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+/* Градиентная интерактивная кнопка Старт */
+#start-btn {
+  padding: 12px 28px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  /* Яркий градиент от бирюзы к ультрамарину */
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  color: #ffffff;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+#start-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.6);
+  filter: brightness(1.1);
+}
+
+#start-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Текст статуса игры */
+#status-display {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 35px 0;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, #38bdf8 0%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+/* Игровое поле — теперь это стильный сглаженный квадрат, а не круг */
+#simon-field {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 50px;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 25px;
+  border-radius: 24px; /* Плавные общие углы */
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.6),
+    0 15px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Базовый стиль для игровых секторов Саймона */
+#simon-field button {
+  width: 160px;
+  height: 160px;
+  border: 6px solid #0f172a;
+  cursor: pointer;
+  opacity: 0.25;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* Умеренное скругление только внешних углов (кнопки стали массивнее) */
+#btn0 {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-top-left-radius: 35px !important; /* Скругляем только верхний левый угол */
+}
+
+#btn1 {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  border-top-right-radius: 35px !important; /* Скругляем только верхний правый угол */
+}
+
+#btn2 {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  border-bottom-left-radius: 35px !important; /* Скругляем только нижний левый угол */
+}
+
+#btn3 {
+  background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+  border-bottom-right-radius: 35px !important; /* Скругляем только нижний правый угол */
+}
+/* Эффект нажатия игрока */
+#simon-field button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Эффекты взрывного неонового свечения при активности */
+#btn0.active {
+  opacity: 1;
+  filter: brightness(1.3);
+  box-shadow:
+    0 0 35px #10b981,
+    inset 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+#btn1.active {
+  opacity: 1;
+  filter: brightness(1.3);
+  box-shadow:
+    0 0 35px #f43f5e,
+    inset 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+#btn2.active {
+  opacity: 1;
+  filter: brightness(1.3);
+  box-shadow:
+    0 0 35px #fbbf24,
+    inset 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+#btn3.active {
+  opacity: 1;
+  filter: brightness(1.3);
+  box-shadow:
+    0 0 35px #a855f7,
+    inset 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+/* Стиль для кнопки Старт, когда она ВЫКЛЮЧЕНА */
+#start-btn:disabled {
+  background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+  color: #64748b;
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
